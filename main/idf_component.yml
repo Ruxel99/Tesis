@@ -1,0 +1,9 @@
+## IDF Component Manager Manifest
+## Ejecutar antes del primer build:
+##   idf.py update-dependencies
+
+dependencies:
+  espressif/esp32-camera:
+    version: ">=2.0.15"
+  idf:
+    version: ">=5.2.0,<6.0.0"

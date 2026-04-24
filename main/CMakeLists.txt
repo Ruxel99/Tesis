@@ -1,0 +1,25 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "mlx90614.c"
+        "rtsp_server.c"
+        "mjpeg_server.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        nvs_flash
+        esp_system
+        esp_timer
+        freertos
+        heap
+        log
+        esp_wifi
+        esp_event
+        esp_netif
+        lwip
+        driver
+        esp_adc
+        mqtt
+        json
+        esp_http_server
+)

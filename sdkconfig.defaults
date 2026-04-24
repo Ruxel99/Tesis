@@ -1,0 +1,45 @@
+# =============================================================
+# sdkconfig.defaults — FireHub XIAO ESP32-S3 Sense
+# ESP-IDF 5.2.2
+# =============================================================
+
+# ── Flash ──────────────────────────────────────────────────
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+
+# ── PSRAM (OPI — 8 MB en XIAO ESP32-S3) ───────────────────
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_BOOT_INIT=y
+CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+CONFIG_SPIRAM_USE_CAPS_ALLOC=y
+
+# ── FreeRTOS ───────────────────────────────────────────────
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# ── Logging ────────────────────────────────────────────────
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# ── LwIP / TCP tunning para RTSP ──────────────────────────
+CONFIG_LWIP_TCP_SND_BUF_DEFAULT=65535
+CONFIG_LWIP_TCP_WND_DEFAULT=65535
+CONFIG_LWIP_TCP_RECVMBOX_SIZE=16
+CONFIG_LWIP_UDP_RECVMBOX_SIZE=16
+CONFIG_LWIP_TCPIP_RECVMBOX_SIZE=32
+CONFIG_LWIP_TCPIP_TASK_STACK_SIZE=4096
+
+# ── WiFi ───────────────────────────────────────────────────
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=10
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=32
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=32
+CONFIG_ESP_WIFI_AMPDU_TX_ENABLED=y
+CONFIG_ESP_WIFI_AMPDU_RX_ENABLED=y
+
+# ── Camera / JPEG ──────────────────────────────────────────
+CONFIG_CAMERA_CORE0=n
+CONFIG_CAMERA_CORE1=y
+
+# ── USB-CDC (necesario para Serial en XIAO ESP32-S3) ───────
+CONFIG_ESP_CONSOLE_USB_CDC=y
